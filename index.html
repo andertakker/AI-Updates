@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Updates</title>
+<style>
+:root{
+  --bg:#f3f4fb;--text:#14162b;--muted:#5d6280;--card:rgba(255,255,255,.62);--border:rgba(20,22,43,.1);
+  --accent:#6c5ce7;--big:#e8590c;--maint:#2b8a6e;--blob1:#a89bff;--blob2:#7fd6ff;--blob3:#ffb8d9;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b0c1a;--text:#eef0ff;--muted:#9aa0c4;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);
+  --accent:#8f84ff;--big:#ff9a52;--maint:#4fd1a5;--blob1:#4b3fd1;--blob2:#0a7fb8;--blob3:#a3217a;}}
+:root[data-theme="dark"]{
+  --bg:#0b0c1a;--text:#eef0ff;--muted:#9aa0c4;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);
+  --accent:#8f84ff;--big:#ff9a52;--maint:#4fd1a5;--blob1:#4b3fd1;--blob2:#0a7fb8;--blob3:#a3217a;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh;overflow-x:hidden;transition:background .3s}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0;pointer-events:none;will-change:transform}
+.b1{width:440px;height:440px;background:var(--blob1);top:-120px;left:-100px;transform:translate3d(calc(var(--sy,0)*.06px),calc(var(--sy,0)*.25px),0) rotate(calc(var(--sy,0)*.03deg))}
+.b2{width:400px;height:400px;background:var(--blob2);top:40%;right:-140px;transform:translate3d(calc(var(--sy,0)*-.08px),calc(var(--sy,0)*-.14px),0) scale(calc(1 + var(--sy,0)*.0001))}
+.b3{width:360px;height:360px;background:var(--blob3);bottom:-140px;left:20%;transform:translate3d(calc(var(--sy,0)*.12px),calc(var(--sy,0)*-.18px),0)}
+@media(prefers-reduced-motion:reduce){.blob{transform:none!important}}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:18px 18px 60px}
+.glass{background:var(--card);border:1px solid var(--border);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-radius:18px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px 14px;margin-bottom:30px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+.mark{background:var(--accent);color:#fff;border-radius:10px;padding:2px 9px;font-size:1rem}
+.hl{justify-self:start}.hr{justify-self:end}
+.ctl{border:1px solid var(--border);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text);padding:7px 13px;border-radius:99px;font:inherit;font-size:.86rem;cursor:pointer}
+.hero{text-align:center;margin-bottom:26px}
+h1{font-size:clamp(1.7rem,4.6vw,2.8rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 10px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--maint);animation:p 1.8s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 var(--maint)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.cols{display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:1020px){.cols{grid-template-columns:1fr}.cB{order:1}.cC{order:2}.cA{order:3}}
+.col h2{margin:0 0 12px;font-size:1.05rem;letter-spacing:-.01em}
+.panel{padding:16px}
+.news{padding:11px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.news:last-child{border:0}
+.news small{display:block;color:var(--muted);font-size:.74rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chip{border:1px solid var(--border);background:var(--card);color:var(--text);padding:6px 13px;border-radius:99px;font:inherit;font-size:.82rem;cursor:pointer;transition:.2s}
+.chip.on{background:var(--accent);color:#fff;border-color:transparent}
+.item{padding:15px 17px;margin-bottom:12px;transition:transform .2s}
+.item:hover{transform:translateY(-2px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.ia{font-weight:700}
+.tag{font-size:.7rem;padding:3px 9px;border-radius:99px;font-weight:600}
+.tag.grande{background:color-mix(in srgb,var(--big) 20%,transparent);color:var(--big)}
+.tag.mant{background:color-mix(in srgb,var(--maint) 20%,transparent);color:var(--maint)}
+.cat{font-size:.74rem;color:var(--muted)}
+.time{margin-inline-start:auto;font-size:.74rem;color:var(--muted)}
+.item h3{margin:0 0 4px;font-size:1rem}
+.item p{margin:0;color:var(--muted);font-size:.9rem}
+.rank{display:flex;gap:10px;align-items:center;margin-bottom:13px}
+.n{width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:700;flex:none}
+.rank:first-child .n{background:var(--big)}
+.rb b{display:block;font-size:.93rem}
+.rb small{color:var(--muted);font-size:.77rem;line-height:1.3;display:block}
+.ad{display:flex;align-items:center;justify-content:center;min-height:70px;margin:22px 0;color:var(--muted);font-size:.8rem;border-style:dashed}
+.search{width:100%;max-width:420px;padding:10px 16px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:.92rem;margin-bottom:12px;outline:none}
+.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px}
+.dcard{padding:10px 13px}
+.dcard b{display:block;font-size:.9rem}
+.dcard em{font-style:normal;font-size:.7rem;color:var(--accent);font-weight:600}
+.sec{margin:30px 0 12px;font-size:1.25rem;letter-spacing:-.02em}
+.note{margin-top:30px;text-align:center;color:var(--muted);font-size:.78rem}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+  <header class="glass">
+    <div class="hl"><button class="ctl" id="theme" aria-label="Tema">☾</button></div>
+    <div class="logo"><span class="mark">AI</span>Updates</div>
+    <div class="hr"><select class="ctl" id="lang" aria-label="Idioma"></select></div>
+  </header>
+
+  <section class="hero">
+    <h1 id="hero"></h1>
+    <div class="live"><i class="dot"></i><span id="live"></span></div>
+  </section>
+
+  <div class="cols">
+    <section class="col cA"><div class="glass panel"><h2 id="tNews"></h2><div id="news"></div></div></section>
+    <section class="col cB"><h2 id="tBoard"></h2><div class="chips" id="cats"></div><div class="chips" id="tipos"></div><div id="board"></div></section>
+    <section class="col cC"><div class="glass panel"><h2 id="tTop"></h2><div class="chips" id="tabs"></div><div id="top"></div></div></section>
+  </div>
+
+  <div class="ad glass">Banner (728×90)</div>
+
+  <h2 class="sec" id="tDir"></h2>
+  <input class="search" id="q" type="search">
+  <div class="chips" id="dcats"></div>
+  <div class="dir" id="dir"></div>
+  <p class="note" id="note"></p>
+</div>
+
+<script>
+var LANGS=[["en","English"],["zh","中文"],["hi","हिन्दी"],["es","Español"],["ar","العربية"],["fr","Français"],["bn","বাংলা"],["pt","Português"],["ru","Русский"],["ur","اردو"]];
+/* hero, live, news, board, top, dir, all, big, maint, search, note, tx, au, vi, im */
+var L={
+es:["Las novedades de la IA, al minuto","Vigilando {n} IAs","Noticias en directo","Tablón de actualizaciones","Top 5 por categoría","Todas las IAs","Todas","Grande","Mantenimiento","Buscar IA…","Versión de prueba: los datos son ejemplos.","Texto","Audio","Vídeo","Imagen"],
+en:["AI news, minute by minute","Watching {n} AIs","Live news","Updates board","Top 5 by category","All AIs","All","Major","Maintenance","Search AI…","Test version: data are examples.","Text","Audio","Video","Image"],
+zh:["AI 动态，分秒更新","正在追踪 {n} 个 AI","实时新闻","更新公告板","分类前五名","全部 AI","全部","重大更新","维护更新","搜索 AI…","测试版：数据仅为示例。","文本","音频","视频","图像"],
+hi:["AI की ख़बरें, हर मिनट","{n} AI पर नज़र","लाइव ख़बरें","अपडेट बोर्ड","श्रेणी के अनुसार टॉप 5","सभी AI","सभी","बड़ा","रखरखाव","AI खोजें…","टेस्ट संस्करण: डेटा केवल उदाहरण हैं।","टेक्स्ट","ऑडियो","वीडियो","इमेज"],
+ar:["أخبار الذكاء الاصطناعي لحظة بلحظة","نراقب {n} أداة ذكاء اصطناعي","أخبار مباشرة","لوحة التحديثات","أفضل 5 حسب الفئة","كل الأدوات","الكل","كبير","صيانة","ابحث عن أداة…","نسخة تجريبية: البيانات أمثلة فقط.","نص","صوت","فيديو","صورة"],
+fr:["L’actu de l’IA, à la minute","{n} IA surveillées","Actus en direct","Tableau des mises à jour","Top 5 par catégorie","Toutes les IA","Toutes","Majeure","Maintenance","Rechercher une IA…","Version test : données d’exemple.","Texte","Audio","Vidéo","Image"],
+bn:["এআই-এর খবর, প্রতি মিনিটে","{n}টি এআই নজরে","সরাসরি খবর","আপডেট বোর্ড","বিভাগ অনুযায়ী শীর্ষ ৫","সব এআই","সব","বড়","রক্ষণাবেক্ষণ","এআই খুঁজুন…","পরীক্ষামূলক সংস্করণ: ডেটা শুধু উদাহরণ।","টেক্সট","অডিও","ভিডিও","ছবি"],
+pt:["As novidades da IA, ao minuto","Acompanhando {n} IAs","Notícias ao vivo","Quadro de atualizações","Top 5 por categoria","Todas as IAs","Todas","Grande","Manutenção","Buscar IA…","Versão de teste: dados de exemplo.","Texto","Áudio","Vídeo","Imagem"],
+ru:["Новости ИИ — каждую минуту","Отслеживаем {n} ИИ","Новости онлайн","Доска обновлений","Топ‑5 по категориям","Все ИИ","Все","Крупное","Обслуживание","Поиск ИИ…","Тестовая версия: данные — примеры.","Текст","Аудио","Видео","Изображение"],
+ur:["اے آئی کی خبریں، ہر منٹ","{n} اے آئی پر نظر","براہِ راست خبریں","اپ ڈیٹس بورڈ","زمرے کے مطابق ٹاپ 5","تمام اے آئی","سب","بڑی","مینٹیننس","اے آئی تلاش کریں…","ٹیسٹ ورژن: ڈیٹا صرف مثالیں ہیں۔","متن","آڈیو","ویڈیو","تصویر"]
+};
+var CK=["tx","au","vi","im"];
+var TOP={
+ tx:[["ChatGPT","Escribir, estudiar y programar"],["Gemini","Buscar y resumir información"],["Claude","Código y textos largos"],["Grok","Chat con noticias en tiempo real"],["DeepSeek","Razonamiento y código gratis"]],
+ au:[["ElevenLabs","Texto a voz y doblaje"],["Suno","Crear canciones completas"],["Speechify","Leer textos en voz alta"],["Udio","Generar música"],["Murf","Locuciones profesionales"]],
+ vi:[["Kling","Vídeo realista desde texto"],["Higgsfield","Vídeo e imagen para redes"],["Runway","Generar y editar vídeo"],["HeyGen","Avatares con presentador"],["Luma Dream Machine","Clips cinematográficos"]],
+ im:[["Midjourney","Arte y estilos visuales"],["Leonardo","Imágenes, juegos y 3D"],["Canva Magic Studio","Diseños para redes y marketing"],["Civitai","Modelos de la comunidad"],["Stable Diffusion","Generación abierta"]]
+};
+var NEWS=[["Un nuevo modelo de texto lidera las pruebas de razonamiento","hace 4 min"],["Una app de música con IA alcanza récord de usuarios","hace 17 min"],["Se anuncia un generador de vídeo con clips más largos","hace 40 min"],["Una plataforma de voz lanza doblaje en más idiomas","hace 1 h"],["Nueva herramienta de imagen se integra en editores de diseño","hace 2 h"],["Un laboratorio presenta un asistente para programar","hace 3 h"]];
+var UP=[
+ {ia:"ChatGPT",c:"tx",tp:"grande",t:"Nuevo modelo con mejor razonamiento",d:"Mejoras en matemáticas, código y respuestas largas.",m:"12 min"},
+ {ia:"ElevenLabs",c:"au",tp:"mant",t:"Corrección de errores en voces clonadas",d:"Arreglos de estabilidad y menor latencia.",m:"38 min"},
+ {ia:"Midjourney",c:"im",tp:"grande",t:"Nueva versión del generador de imágenes",d:"Más realismo en manos y texto dentro de la imagen.",m:"1 h"},
+ {ia:"Runway",c:"vi",tp:"mant",t:"Mejoras de rendimiento en el editor",d:"Renderizado más rápido y ajustes menores.",m:"2 h"},
+ {ia:"Claude",c:"tx",tp:"grande",t:"Ventana de contexto ampliada",d:"Admite documentos más largos y mantiene mejor el hilo.",m:"3 h"},
+ {ia:"Suno",c:"au",tp:"mant",t:"Ajustes en la exportación de canciones",d:"Corrige cortes al final de pistas largas.",m:"5 h"},
+ {ia:"Kling",c:"vi",tp:"grande",t:"Vídeos más largos y con mejor movimiento",d:"Clips de mayor duración y física más natural.",m:"6 h"},
+ {ia:"Ideogram",c:"im",tp:"mant",t:"Mejor lectura de textos en carteles",d:"Pequeños ajustes en tipografías generadas.",m:"8 h"}
+];
+var D={
+tx:"ChatGPT,Gemini,Claude,Grok,Meta AI,DeepSeek,Mistral Le Chat,Perplexity,Qwen Chat,Kimi,Z.ai (GLM),Copilot,Poe,Character.AI,Pi,You.com,NotebookLM,Cursor,Lovable,Cohere,Phind,Jasper,Grammarly,DeepL Write,QuillBot,Manus",
+au:"ElevenLabs,Suno,Udio,Speechify,Murf,Play.ht,Descript,Whisper,Otter,Cartesia,Resemble AI,WellSaid Labs,LALAL.AI,Stable Audio,Moises,Kits.ai,Fish Audio,Hume AI,Wondercraft,Fathom",
+vi:"Kling,Higgsfield,Runway,HeyGen,Luma Dream Machine,Veo,Pika,Hailuo,Synthesia,Pictory,InVideo AI,CapCut,Vidu,Wan,D-ID,Hedra,Opus Clip,Fliki,LTX Studio,Haiper",
+im:"Midjourney,Leonardo,Canva Magic Studio,Civitai,Stable Diffusion,Flux,Ideogram,Adobe Firefly,Recraft,Krea,Playground,NightCafe,Freepik,Cutout.pro,Photoroom,Remini,Lexica,Magnific,Clipdrop,Bing Image Creator,DeepAI"
+};
+var DIR=[];CK.forEach(function(k){D[k].split(",").forEach(function(n){DIR.push({n:n,c:k})})});
+var lang="es",cat="all",tipo="all",dcat="all",tab="tx",q="";
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function T(i){return L[lang][i]}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function chips(id,list,get,set){
+  var el=document.getElementById(id);el.innerHTML="";
+  list.forEach(function(x){
+    var b=document.createElement("button");b.className="chip"+(get()===x[0]?" on":"");b.textContent=x[1];
+    b.onclick=function(){set(x[0]);render()};el.appendChild(b);
+  });
+}
+function catList(){return CK.map(function(k,i){return[k,T(11+i)]})}
+function cname(k){return T(11+CK.indexOf(k))}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=(lang==="ar"||lang==="ur")?"rtl":"ltr";
+  var ids={hero:0,tNews:2,tBoard:3,tTop:4,tDir:5};
+  for(var id in ids)document.getElementById(id).textContent=T(ids[id]);
+  document.getElementById("live").textContent=T(1).replace("{n}",DIR.length);
+  document.getElementById("note").textContent=T(10);
+  document.getElementById("q").placeholder=T(9);
+  var all=[["all",T(6)]];
+  chips("cats",all.concat(catList()),function(){return cat},function(v){cat=v});
+  chips("tipos",[["all",T(6)],["grande",T(7)],["mant",T(8)]],function(){return tipo},function(v){tipo=v});
+  chips("tabs",catList(),function(){return tab},function(v){tab=v});
+  chips("dcats",all.concat(catList()),function(){return dcat},function(v){dcat=v});
+  document.getElementById("news").innerHTML=NEWS.map(function(n){return'<div class="news">'+esc(n[0])+'<small>'+esc(n[1])+'</small></div>'}).join("");
+  var l=UP.filter(function(u){return(cat==="all"||u.c===cat)&&(tipo==="all"||u.tp===tipo)});
+  document.getElementById("board").innerHTML=l.map(function(u){
+    return'<article class="item glass"><div class="top"><span class="ia">'+esc(u.ia)+'</span><span class="tag '+u.tp+'">'+(u.tp==="grande"?T(7):T(8))+'</span><span class="cat">'+esc(cname(u.c))+'</span><span class="time">'+esc(u.m)+'</span></div><h3>'+esc(u.t)+'</h3><p>'+esc(u.d)+'</p></article>';
+  }).join("");
+  document.getElementById("top").innerHTML=TOP[tab].map(function(t,i){
+    return'<div class="rank"><div class="n">'+(i+1)+'</div><div class="rb"><b>'+esc(t[0])+'</b><small>'+esc(t[1])+'</small></div></div>';
+  }).join("");
+  var s=q.toLowerCase();
+  document.getElementById("dir").innerHTML=DIR.filter(function(x){return(dcat==="all"||x.c===dcat)&&(!s||x.n.toLowerCase().indexOf(s)>-1)}).map(function(x){
+    return'<div class="dcard glass"><em>'+esc(cname(x.c))+'</em><b>'+esc(x.n)+'</b></div>';
+  }).join("");
+}
+var sel=document.getElementById("lang");
+LANGS.forEach(function(x){var o=document.createElement("option");o.value=x[0];o.textContent=x[1];sel.appendChild(o)});
+var sl=ld("lang")||(navigator.language||"es").slice(0,2);
+lang=L[sl]?sl:"es";sel.value=lang;
+sel.onchange=function(){lang=sel.value;sv("lang",lang);render()};
+document.getElementById("q").addEventListener("input",function(e){q=e.target.value;render()});
+var root=document.documentElement,tb=document.getElementById("theme");
+function isDark(){var a=root.getAttribute("data-theme");return a?a==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+function icon(){tb.textContent=isDark()?"☀":"☾"}
+var st=ld("theme");if(st)root.setAttribute("data-theme",st);
+tb.onclick=function(){var n=isDark()?"light":"dark";root.setAttribute("data-theme",n);sv("theme",n);icon()};
+icon();
+var tk=false;
+addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(function(){root.style.setProperty("--sy",scrollY);tk=false})}},{passive:true});
+render();
+</script>
+</body>
+</html>
