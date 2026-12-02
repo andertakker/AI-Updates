@@ -70,6 +70,7 @@ h1{font-size:clamp(1.7rem,4.6vw,2.8rem);line-height:1.12;letter-spacing:-.03em;m
 .dcard em{font-style:normal;font-size:.7rem;color:var(--accent);font-weight:600}
 .sec{margin:30px 0 12px;font-size:1.25rem;letter-spacing:-.02em}
 .note{margin-top:30px;text-align:center;color:var(--muted);font-size:.78rem}
+.item h3 a,.news a{color:inherit;text-decoration:none}.item h3 a:hover,.news a:hover{color:var(--accent)}.empty{color:var(--muted);font-size:.9rem;padding:8px 2px}
 </style>
 </head>
 <body>
@@ -98,23 +99,22 @@ h1{font-size:clamp(1.7rem,4.6vw,2.8rem);line-height:1.12;letter-spacing:-.03em;m
   <input class="search" id="q" type="search">
   <div class="chips" id="dcats"></div>
   <div class="dir" id="dir"></div>
-  <p class="note" id="note"></p>
 </div>
 
 <script>
 var LANGS=[["en","English"],["zh","中文"],["hi","हिन्दी"],["es","Español"],["ar","العربية"],["fr","Français"],["bn","বাংলা"],["pt","Português"],["ru","Русский"],["ur","اردو"]];
 /* hero, live, news, board, top, dir, all, big, maint, search, note, tx, au, vi, im */
 var L={
-es:["Las novedades de la IA, al minuto","Vigilando {n} IAs","Noticias en directo","Tablón de actualizaciones","Top 5 por categoría","Todas las IAs","Todas","Grande","Mantenimiento","Buscar IA…","Versión de prueba: los datos son ejemplos.","Texto","Audio","Vídeo","Imagen"],
-en:["AI news, minute by minute","Watching {n} AIs","Live news","Updates board","Top 5 by category","All AIs","All","Major","Maintenance","Search AI…","Test version: data are examples.","Text","Audio","Video","Image"],
-zh:["AI 动态，分秒更新","正在追踪 {n} 个 AI","实时新闻","更新公告板","分类前五名","全部 AI","全部","重大更新","维护更新","搜索 AI…","测试版：数据仅为示例。","文本","音频","视频","图像"],
-hi:["AI की ख़बरें, हर मिनट","{n} AI पर नज़र","लाइव ख़बरें","अपडेट बोर्ड","श्रेणी के अनुसार टॉप 5","सभी AI","सभी","बड़ा","रखरखाव","AI खोजें…","टेस्ट संस्करण: डेटा केवल उदाहरण हैं।","टेक्स्ट","ऑडियो","वीडियो","इमेज"],
-ar:["أخبار الذكاء الاصطناعي لحظة بلحظة","نراقب {n} أداة ذكاء اصطناعي","أخبار مباشرة","لوحة التحديثات","أفضل 5 حسب الفئة","كل الأدوات","الكل","كبير","صيانة","ابحث عن أداة…","نسخة تجريبية: البيانات أمثلة فقط.","نص","صوت","فيديو","صورة"],
-fr:["L’actu de l’IA, à la minute","{n} IA surveillées","Actus en direct","Tableau des mises à jour","Top 5 par catégorie","Toutes les IA","Toutes","Majeure","Maintenance","Rechercher une IA…","Version test : données d’exemple.","Texte","Audio","Vidéo","Image"],
-bn:["এআই-এর খবর, প্রতি মিনিটে","{n}টি এআই নজরে","সরাসরি খবর","আপডেট বোর্ড","বিভাগ অনুযায়ী শীর্ষ ৫","সব এআই","সব","বড়","রক্ষণাবেক্ষণ","এআই খুঁজুন…","পরীক্ষামূলক সংস্করণ: ডেটা শুধু উদাহরণ।","টেক্সট","অডিও","ভিডিও","ছবি"],
-pt:["As novidades da IA, ao minuto","Acompanhando {n} IAs","Notícias ao vivo","Quadro de atualizações","Top 5 por categoria","Todas as IAs","Todas","Grande","Manutenção","Buscar IA…","Versão de teste: dados de exemplo.","Texto","Áudio","Vídeo","Imagem"],
-ru:["Новости ИИ — каждую минуту","Отслеживаем {n} ИИ","Новости онлайн","Доска обновлений","Топ‑5 по категориям","Все ИИ","Все","Крупное","Обслуживание","Поиск ИИ…","Тестовая версия: данные — примеры.","Текст","Аудио","Видео","Изображение"],
-ur:["اے آئی کی خبریں، ہر منٹ","{n} اے آئی پر نظر","براہِ راست خبریں","اپ ڈیٹس بورڈ","زمرے کے مطابق ٹاپ 5","تمام اے آئی","سب","بڑی","مینٹیننس","اے آئی تلاش کریں…","ٹیسٹ ورژن: ڈیٹا صرف مثالیں ہیں۔","متن","آڈیو","ویڈیو","تصویر"]
+es:["Las novedades de la IA, al minuto","Vigilando {n} IAs","Noticias en directo","Tablón de actualizaciones","Top 5 por categoría","Todas las IAs","Todas","Grande","Mantenimiento","Buscar IA…","Aún no hay datos. El robot se ejecutará pronto.","Texto","Audio","Vídeo","Imagen"],
+en:["AI news, minute by minute","Watching {n} AIs","Live news","Updates board","Top 5 by category","All AIs","All","Major","Maintenance","Search AI…","No data yet. The bot will run soon.","Text","Audio","Video","Image"],
+zh:["AI 动态，分秒更新","正在追踪 {n} 个 AI","实时新闻","更新公告板","分类前五名","全部 AI","全部","重大更新","维护更新","搜索 AI…","暂无数据，机器人即将运行。","文本","音频","视频","图像"],
+hi:["AI की ख़बरें, हर मिनट","{n} AI पर नज़र","लाइव ख़बरें","अपडेट बोर्ड","श्रेणी के अनुसार टॉप 5","सभी AI","सभी","बड़ा","रखरखाव","AI खोजें…","अभी कोई डेटा नहीं। बॉट जल्द चलेगा।","टेक्स्ट","ऑडियो","वीडियो","इमेज"],
+ar:["أخبار الذكاء الاصطناعي لحظة بلحظة","نراقب {n} أداة ذكاء اصطناعي","أخبار مباشرة","لوحة التحديثات","أفضل 5 حسب الفئة","كل الأدوات","الكل","كبير","صيانة","ابحث عن أداة…","لا توجد بيانات بعد. سيعمل الروبوت قريبًا.","نص","صوت","فيديو","صورة"],
+fr:["L’actu de l’IA, à la minute","{n} IA surveillées","Actus en direct","Tableau des mises à jour","Top 5 par catégorie","Toutes les IA","Toutes","Majeure","Maintenance","Rechercher une IA…","Pas encore de données. Le robot démarre bientôt.","Texte","Audio","Vidéo","Image"],
+bn:["এআই-এর খবর, প্রতি মিনিটে","{n}টি এআই নজরে","সরাসরি খবর","আপডেট বোর্ড","বিভাগ অনুযায়ী শীর্ষ ৫","সব এআই","সব","বড়","রক্ষণাবেক্ষণ","এআই খুঁজুন…","এখনও কোনো ডেটা নেই। বট শীঘ্রই চলবে।","টেক্সট","অডিও","ভিডিও","ছবি"],
+pt:["As novidades da IA, ao minuto","Acompanhando {n} IAs","Notícias ao vivo","Quadro de atualizações","Top 5 por categoria","Todas as IAs","Todas","Grande","Manutenção","Buscar IA…","Ainda sem dados. O robô vai rodar em breve.","Texto","Áudio","Vídeo","Imagem"],
+ru:["Новости ИИ — каждую минуту","Отслеживаем {n} ИИ","Новости онлайн","Доска обновлений","Топ‑5 по категориям","Все ИИ","Все","Крупное","Обслуживание","Поиск ИИ…","Данных пока нет. Бот скоро запустится.","Текст","Аудио","Видео","Изображение"],
+ur:["اے آئی کی خبریں، ہر منٹ","{n} اے آئی پر نظر","براہِ راست خبریں","اپ ڈیٹس بورڈ","زمرے کے مطابق ٹاپ 5","تمام اے آئی","سب","بڑی","مینٹیننس","اے آئی تلاش کریں…","ابھی کوئی ڈیٹا نہیں۔ بوٹ جلد چلے گا۔","متن","آڈیو","ویڈیو","تصویر"]
 };
 var CK=["tx","au","vi","im"];
 var TOP={
@@ -123,17 +123,7 @@ var TOP={
  vi:[["Kling","Vídeo realista desde texto"],["Higgsfield","Vídeo e imagen para redes"],["Runway","Generar y editar vídeo"],["HeyGen","Avatares con presentador"],["Luma Dream Machine","Clips cinematográficos"]],
  im:[["Midjourney","Arte y estilos visuales"],["Leonardo","Imágenes, juegos y 3D"],["Canva Magic Studio","Diseños para redes y marketing"],["Civitai","Modelos de la comunidad"],["Stable Diffusion","Generación abierta"]]
 };
-var NEWS=[["Un nuevo modelo de texto lidera las pruebas de razonamiento","hace 4 min"],["Una app de música con IA alcanza récord de usuarios","hace 17 min"],["Se anuncia un generador de vídeo con clips más largos","hace 40 min"],["Una plataforma de voz lanza doblaje en más idiomas","hace 1 h"],["Nueva herramienta de imagen se integra en editores de diseño","hace 2 h"],["Un laboratorio presenta un asistente para programar","hace 3 h"]];
-var UP=[
- {ia:"ChatGPT",c:"tx",tp:"grande",t:"Nuevo modelo con mejor razonamiento",d:"Mejoras en matemáticas, código y respuestas largas.",m:"12 min"},
- {ia:"ElevenLabs",c:"au",tp:"mant",t:"Corrección de errores en voces clonadas",d:"Arreglos de estabilidad y menor latencia.",m:"38 min"},
- {ia:"Midjourney",c:"im",tp:"grande",t:"Nueva versión del generador de imágenes",d:"Más realismo en manos y texto dentro de la imagen.",m:"1 h"},
- {ia:"Runway",c:"vi",tp:"mant",t:"Mejoras de rendimiento en el editor",d:"Renderizado más rápido y ajustes menores.",m:"2 h"},
- {ia:"Claude",c:"tx",tp:"grande",t:"Ventana de contexto ampliada",d:"Admite documentos más largos y mantiene mejor el hilo.",m:"3 h"},
- {ia:"Suno",c:"au",tp:"mant",t:"Ajustes en la exportación de canciones",d:"Corrige cortes al final de pistas largas.",m:"5 h"},
- {ia:"Kling",c:"vi",tp:"grande",t:"Vídeos más largos y con mejor movimiento",d:"Clips de mayor duración y física más natural.",m:"6 h"},
- {ia:"Ideogram",c:"im",tp:"mant",t:"Mejor lectura de textos en carteles",d:"Pequeños ajustes en tipografías generadas.",m:"8 h"}
-];
+var NEWS=[],UP=[];
 var D={
 tx:"ChatGPT,Gemini,Claude,Grok,Meta AI,DeepSeek,Mistral Le Chat,Perplexity,Qwen Chat,Kimi,Z.ai (GLM),Copilot,Poe,Character.AI,Pi,You.com,NotebookLM,Cursor,Lovable,Cohere,Phind,Jasper,Grammarly,DeepL Write,QuillBot,Manus",
 au:"ElevenLabs,Suno,Udio,Speechify,Murf,Play.ht,Descript,Whisper,Otter,Cartesia,Resemble AI,WellSaid Labs,LALAL.AI,Stable Audio,Moises,Kits.ai,Fish Audio,Hume AI,Wondercraft,Fathom",
@@ -145,7 +135,12 @@ var lang="es",cat="all",tipo="all",dcat="all",tab="tx",q="";
 function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function T(i){return L[lang][i]}
-function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function safe(u){return/^https?:\/\//.test(u)?u:"#"}
+function rel(ts){try{var s=(Date.now()-new Date(ts))/1000,f=new Intl.RelativeTimeFormat(lang,{numeric:"auto"});
+if(s<3600)return f.format(-Math.max(1,Math.round(s/60)),"minute");
+if(s<86400)return f.format(-Math.round(s/3600),"hour");
+return f.format(-Math.round(s/86400),"day")}catch(e){return""}}
 function chips(id,list,get,set){
   var el=document.getElementById(id);el.innerHTML="";
   list.forEach(function(x){
@@ -160,18 +155,17 @@ function render(){
   var ids={hero:0,tNews:2,tBoard:3,tTop:4,tDir:5};
   for(var id in ids)document.getElementById(id).textContent=T(ids[id]);
   document.getElementById("live").textContent=T(1).replace("{n}",DIR.length);
-  document.getElementById("note").textContent=T(10);
   document.getElementById("q").placeholder=T(9);
   var all=[["all",T(6)]];
   chips("cats",all.concat(catList()),function(){return cat},function(v){cat=v});
   chips("tipos",[["all",T(6)],["grande",T(7)],["mant",T(8)]],function(){return tipo},function(v){tipo=v});
   chips("tabs",catList(),function(){return tab},function(v){tab=v});
   chips("dcats",all.concat(catList()),function(){return dcat},function(v){dcat=v});
-  document.getElementById("news").innerHTML=NEWS.map(function(n){return'<div class="news">'+esc(n[0])+'<small>'+esc(n[1])+'</small></div>'}).join("");
+  document.getElementById("news").innerHTML=NEWS.length?NEWS.slice(0,15).map(function(n){return'<div class="news"><a href="'+esc(safe(n.u))+'" target="_blank" rel="noopener noreferrer">'+esc(n.t)+'</a><small>'+esc(n.s)+' · '+esc(rel(n.ts))+'</small></div>'}).join(""):'<div class="empty">'+esc(T(10))+'</div>';
   var l=UP.filter(function(u){return(cat==="all"||u.c===cat)&&(tipo==="all"||u.tp===tipo)});
-  document.getElementById("board").innerHTML=l.map(function(u){
-    return'<article class="item glass"><div class="top"><span class="ia">'+esc(u.ia)+'</span><span class="tag '+u.tp+'">'+(u.tp==="grande"?T(7):T(8))+'</span><span class="cat">'+esc(cname(u.c))+'</span><span class="time">'+esc(u.m)+'</span></div><h3>'+esc(u.t)+'</h3><p>'+esc(u.d)+'</p></article>';
-  }).join("");
+  document.getElementById("board").innerHTML=l.length?l.slice(0,40).map(function(u){
+    return'<article class="item glass"><div class="top"><span class="ia">'+esc(u.ia)+'</span><span class="tag '+u.tp+'">'+(u.tp==="grande"?T(7):T(8))+'</span><span class="cat">'+esc(cname(u.c))+'</span><span class="time">'+esc(rel(u.ts))+'</span></div><h3><a href="'+esc(safe(u.u))+'" target="_blank" rel="noopener noreferrer">'+esc(u.t)+'</a></h3><p>'+esc(u.d)+'</p></article>';
+  }).join(""):(UP.length?"":'<div class="empty">'+esc(T(10))+'</div>');
   document.getElementById("top").innerHTML=TOP[tab].map(function(t,i){
     return'<div class="rank"><div class="n">'+(i+1)+'</div><div class="rb"><b>'+esc(t[0])+'</b><small>'+esc(t[1])+'</small></div></div>';
   }).join("");
@@ -194,7 +188,9 @@ tb.onclick=function(){var n=isDark()?"light":"dark";root.setAttribute("data-them
 icon();
 var tk=false;
 addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(function(){root.style.setProperty("--sy",scrollY);tk=false})}},{passive:true});
-render();
+function jget(p){return fetch(p+"?t="+Math.floor(Date.now()/60000)).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return[]})}
+function load(){Promise.all([jget("data/updates.json"),jget("data/news.json")]).then(function(r){UP=r[0];NEWS=r[1];render()})}
+render();load();setInterval(load,300000);
 </script>
 </body>
 </html>
