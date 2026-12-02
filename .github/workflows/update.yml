@@ -18,7 +18,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Recuperar memoria del robot
+        uses: actions/cache@v4
+        with:
+          path: state
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+
       - name: Ejecutar el robot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 update.py
 
       - name: Guardar cambios
